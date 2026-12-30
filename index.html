@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="English Academy — praktyczna nauka angielskiego każdego dnia.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="English">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>English Academy</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">EA</div><div><strong>English Academy</strong><small>Twój codzienny trening angielskiego</small></div></div>
+    <div class="streak" aria-label="Seria nauki">🔥 <span id="streak">0</span> dni</div>
+  </header>
+  <main class="container">
+    <section class="welcome">
+      <p class="eyebrow">TWÓJ PLAN NA DZIŚ</p>
+      <h1>Małe kroki.<br><span>Duży postęp.</span></h1>
+      <p>30 minut angielskiego dziennie — praktycznie, spokojnie i bez stresu.</p>
+      <div class="progress-wrap"><div class="progress-label"><span>Dzisiejszy postęp</span><strong id="todayProgress">0 / 30 min</strong></div><div class="progress"><i id="progressBar"></i></div></div>
+      <button class="primary" data-go="plan">Plan 90 dni <span>→</span></button>
+    </section>
+
+    <section class="section">
+      <div class="section-heading"><div><p class="eyebrow">NAUKA</p><h2>Twoja akademia</h2></div><span class="muted">Poziom A1</span></div>
+      <div class="tiles">
+        <button class="tile" data-go="plan"><span class="tile-icon">🗓️</span><b>Plan 90 dni</b><small>Od podstaw, dzień po dniu</small></button>
+        <button class="tile" data-go="lessons"><span class="tile-icon">📘</span><b>Lekcje</b><small>Program krok po kroku</small></button>
+        <button class="tile" data-go="vocabulary"><span class="tile-icon">🧠</span><b>Słówka</b><small>Ucz się i powtarzaj</small></button>
+        <button class="tile" data-go="quiz"><span class="tile-icon">🎯</span><b>Quizy</b><small>Sprawdź swoją wiedzę</small></button>
+        <button class="tile" data-go="speaking"><span class="tile-icon">🎙️</span><b>Wymowa</b><small>Mów na głos</small></button>
+        <button class="tile" data-go="work"><span class="tile-icon">🚆</span><b>English at Work</b><small>Angielski w pracy</small></button>
+        <button class="tile" data-go="progress"><span class="tile-icon">📈</span><b>Postępy</b><small>Obserwuj rozwój</small></button>
+      </div>
+    </section>
+
+    <section id="view" class="section view" aria-live="polite">
+      <div class="section-heading"><div><h2>Lekcje</h2></div></div>
+      <div id="viewContent"></div>
+    </section>
+    <footer>English Academy · Wersja demonstracyjna 1.0</footer>
+  </main>
+  <nav class="bottom-nav">
+    <button class="active" data-go="home">⌂<small>Start</small></button>
+    <button data-go="plan">◷<small>Plan</small></button>
+    <button data-go="lessons">▤<small>Lekcje</small></button>
+    <button data-go="vocabulary">◈<small>Słówka</small></button>
+    <button data-go="progress">▥<small>Postępy</small></button>
+  </nav>
+  <script src="plan.js"></script>
+  <script src="grammar.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
