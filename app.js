@@ -1,3 +1,4 @@
+if(navigator.audioSession)navigator.audioSession.type="playback";
 const lessons=[
 {title:"Przedstawianie się",desc:"Imię, miejsce zamieszkania i praca",words:[["Hello","Cześć"],["My name is…","Mam na imię…"],["I am from Poland","Pochodzę z Polski"],["I live in…","Mieszkam w…"],["I work on the railway","Pracuję na kolei"]],example:"My name is Krzysiek. I'm from Poland. I live in Lewin Brzeski. I work on the railway."},
 {title:"Podstawowe pytania",desc:"What, Where, When, Who i How",words:[["What","Co / jaki"],["Where","Gdzie"],["When","Kiedy"],["Who","Kto"],["How","Jak"],["Do you…?","Czy ty…?"]],example:"Where do you live? Do you like your job?"},
