@@ -30,4 +30,4 @@ DALSZY ROZWÓJ
 - Lepszy system powtórek i zapamiętywania słówek.
 - Konto użytkownika i synchronizacja postępów.
 - Testy na iPhone Safari i urządzeniach Android.
-.
+
