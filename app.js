@@ -9,7 +9,7 @@ const lessons=[
 ];
 const vocab=[["Good morning","Dzień dobry"],["How are you?","Jak się masz?"],["Thank you","Dziękuję"],["Please","Proszę"],["Excuse me","Przepraszam"],["I don't understand","Nie rozumiem"],["Can you help me?","Czy możesz mi pomóc?"],["Be careful","Uważaj"],["Stop the machine","Zatrzymaj maszynę"],["Wear your helmet","Załóż kask"]];
 const work=[["railway","kolej"],["railway track","tor kolejowy"],["grinding machine","szlifierka"],["tool","narzędzie"],["safety","bezpieczeństwo"],["helmet","kask"],["gloves","rękawice"],["bucket","wiadro"],["work area","miejsce pracy"],["Be careful!","Uważaj!"],["Is it safe?","Czy to jest bezpieczne?"],["The machine is ready.","Maszyna jest gotowa."]];
-const fresh=()=>({completed:[],days:[],minutes:0,streak:0,lastDay:"",todayMin:0});
+const fresh=()=>({completed:[],days:[],talk:[],course:[],minutes:0,streak:0,lastDay:"",todayMin:0});
 let state=fresh();
 try{state={...fresh(),...JSON.parse(localStorage.getItem("ea_state"))}}catch(e){}
 const $=s=>document.querySelector(s);
@@ -17,13 +17,14 @@ const day=(back=0)=>{const d=new Date();d.setDate(d.getDate()-back);return d.toL
 function save(){try{localStorage.setItem("ea_state",JSON.stringify(state))}catch(e){}updateTop()}
 function updateTop(){const today=state.lastDay===day()?state.todayMin:0;if(state.lastDay!==day()&&state.lastDay!==day(1))state.streak=0;$("#streak").textContent=state.streak;$("#todayProgress").textContent=Math.min(today,30)+" / 30 min";$("#progressBar").style.width=Math.min(today/30*100,100)+"%"}
 function addMinutes(n){if(state.lastDay!==day()){state.streak=state.lastDay===day(1)?state.streak+1:1;state.todayMin=0;state.lastDay=day()}state.todayMin+=n;state.minutes+=n;save()}
-const titles={plan:"Plan 90 dni",lessons:"Lekcje",vocabulary:"Słówka",quiz:"Quiz",speaking:"Wymowa",work:"Angielski w pracy",progress:"Postępy"};
+const titles={talk:"Rozmowy",course:"Lekcje etapami",plan:"Plan 90 dni",lessons:"Lekcje",vocabulary:"Słówka",quiz:"Quiz",speaking:"Wymowa",work:"Angielski w pracy",progress:"Postępy"};
 function setView(name){
 document.querySelectorAll(".bottom-nav button").forEach(b=>b.classList.toggle("active",b.dataset.go===name));
 const c=$("#viewContent"),home=name==="home";
 $(".welcome").hidden=!home;$(".tiles").closest("section").hidden=!home;$("#view").hidden=home;
 $("#view h2").textContent=titles[name]||"";updateTop();window.scrollTo(0,0);
 if(home){c.innerHTML="";return}
+if(name==="talk"||name==="course"){showList(name);return}
 if(name==="plan"){showPlan();return}
 if(name==="lessons"){c.innerHTML=lessons.map((l,i)=>`<button class="lesson ${state.completed.includes(i)?'done':''}" data-lesson="${i}"><span class="lesson-num">${state.completed.includes(i)?"✓":i+1}</span><span><b>${l.title}</b><small>${l.desc}</small></span></button>`).join("");c.querySelectorAll("[data-lesson]").forEach(b=>b.onclick=()=>showLesson(+b.dataset.lesson));return}
 if(name==="vocabulary"){c.innerHTML='<input class="field" id="searchWord" placeholder="Szukaj słówka…"><div id="wordList"></div>';renderWords();$("#searchWord").oninput=renderWords;return}
